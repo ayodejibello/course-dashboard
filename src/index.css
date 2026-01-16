@@ -1,0 +1,7 @@
+@import "tailwindcss";
+* {
+  font-family: 'outfit','space grotesk', montserrat, calibri, "sans serif";
+}
+.backdrop {
+  background: #000000b6;
+}
