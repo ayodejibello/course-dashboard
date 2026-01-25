@@ -52,14 +52,22 @@ const Dashboard = () => {
     const saved = localStorage.getItem("savedTasks");
     return JSON.parse(saved);
   });
+  const overdue = tasks.filter((task) => {
+    const itsdate = new Date(task.deadline);
+    return itsdate < new Date();
+  });
+
+  const pending = tasks.filter((task) => {
+    return task.status === "pending";
+  });
   return (
     <>
       <div className="flex min-h-screen">
         <SideBar pages={pages} />
         <div className="w-full flex flex-col">
           {/* main dashboard */}
-          <div className=" h-full p-10 flex flex-col gap-8">
-            <div className="flex justify-between">
+          <div className=" h-full md:p-10 p-5 flex flex-col gap-8">
+            <div className="flex justify-between md:flex-row flex-col">
               {" "}
               <h1 className="text-xl font-medium">Good day Scholar</h1>{" "}
               <span className="flex gap-2 text-sm items-center">
@@ -75,7 +83,7 @@ const Dashboard = () => {
                 }}
               />
             </div>
-            <div className="grid grid-cols-4 gap-7">
+            <div className="grid md:grid-cols-4 grid-cols-1 gap-7">
               <div className="border border-slate-200 rounded-xl p-5 px-8 flex flex-col font-medium capitalize items-center text-sm gap-4">
                 All courses{" "}
                 <span className="text-xl font-bold">
@@ -89,13 +97,13 @@ const Dashboard = () => {
               <div className="border border-slate-200 rounded-xl p-5 px-8 flex flex-col font-medium capitalize items-center text-sm gap-4">
                 Pending tasks{" "}
                 <span className="text-xl font-bold">
-                  {courses?.length || 0}
+                  {pending?.length || 0}
                 </span>
               </div>
               <div className="border border-slate-200 rounded-xl p-5 px-8 flex flex-col font-medium capitalize items-center text-sm gap-4">
                 Overdue tasks{" "}
                 <span className="text-xl font-bold">
-                  {courses?.length || 0}
+                  {overdue?.length || 0}
                 </span>
               </div>
             </div>

@@ -24,13 +24,12 @@ const Information = () => {
         <h2 className="text-lg text-center font-medium py-4"> About Me</h2>
         <p>
           {" "}
-          Hi, I’m Abdullah, a frontend developer learning React, Tailwind CSS,
+          Hi, I’m Abdullah , a frontend developer learning React, Tailwind CSS,
           and Next.js. This project is part of my learning journey and
           demonstrates my skills in building interactive web applications.
           <a
             href="https://portfolio-blue-swart.vercel.app"
-            className="flex items-center gap-2 underline"
-          >
+            className="flex items-center gap-2 underline">
             Link to my portfolio <LinkIcon className="size-4 text-blue-500" />
           </a>
         </p>

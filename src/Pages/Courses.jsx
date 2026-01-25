@@ -26,8 +26,7 @@ const LabelInput = ({ name, placeHolder, onChange, type }) => {
     <div className="flex flex-col gap-1">
       <label
         htmlFor={name}
-        className="text-sm text-slate-500 bg-pi capitalize font-medium"
-      >
+        className="text-sm text-slate-500 bg-pi capitalize font-medium">
         {name}
       </label>
       <input
@@ -42,24 +41,19 @@ const LabelInput = ({ name, placeHolder, onChange, type }) => {
   );
 };
 const Card = ({ course, onClick, onDelete }) => {
-  const [showFull, setShowFull] = useState(false);
-  const toggleView = () => {
-    showFull ? setShowFull(false) : setShowFull(true);
-  };
   return (
     <div
       key={course.id}
       className={`flex gap-5 p-3 flex-col border ${
         course.color ? course.color : "bg-blue-500"
-      } text-sm border-slate-300 rounded-xl text-white h-max`}
-    >
+      } md:text-sm text-xs py-5 border-slate-300 rounded-xl text-white h-max`}>
       <span className="captalize ">Course Code: {course.id}</span>
       <span className="capitalize ">Title: {course.title}</span>
       <span className="capitalize">Offered by: {course.lecturer}</span>
-      <div className="flex items-center gap-2">
+      <div className="grid md:grid-cols-2 items-center gap-2">
         <Button
           rightIcon={<Plus className="size-4" />}
-          text={"add a task to course"}
+          text={"add task to course"}
           onClick={onClick}
         />
         <Button
@@ -140,7 +134,11 @@ const Courses = () => {
     const newArray = courses.filter((course) => {
       return course.id !== id;
     });
+    const newTasks = tasks.filter((task) => {
+      return task.courseId !== id;
+    });
     setCourses(newArray);
+    setTasks(newTasks);
     setMsg("Course has been deleted");
     setTimeout(() => {
       setMsg("");
@@ -166,7 +164,7 @@ const Courses = () => {
           ...taskValue,
           courseId: theId,
           id: Math.floor(
-            Math.random() + Math.random() * 100 + Math.random() + 5
+            Math.random() + Math.random() * 100 + Math.random() + 5,
           ),
         },
       ];
@@ -185,12 +183,12 @@ const Courses = () => {
 
   return (
     <>
-      <nav className="h-20 w-full mb-4 grid grid-cols-3 items-center p-3 shadow-sm sticky top-0 bg-white">
+      <nav className="h-20 w-full mb-4 flex justify-between items-center p-3 shadow-sm sticky top-0 bg-white">
         <Link className="flex items-center text-sm gap-2" to={"/"}>
           <ArrowLeft />
-          back to dashboard
+          <span className="md:inline hidden">back to dashboard</span>
         </Link>
-        <h1 className="font-medium text-center text-xl">Course Management</h1>
+
         <Button
           rightIcon={<Plus className="size-5" />}
           text={"Add a new course"}
@@ -210,8 +208,10 @@ const Courses = () => {
         />
       )}
       <div className=" min-h-screen p-10">
-        <h1 className="text-xl font-medium text-center">All Courses</h1>
-        <div className="w-full grid grid-cols-3 gap-2 mt-20">
+        <h1 className="md:text-xl text-lg font-medium text-center">
+          All Courses
+        </h1>
+        <div className="w-full grid md:grid-cols-3 grid-cols-1 gap-2 md:mt-20 mt-10">
           {courses.length === 0 && (
             <h3 className="text-sm text-slate-400 mt-10 text-center col-span-5 tracking-5">
               You don't have any courses, you need to add a course!
@@ -240,8 +240,7 @@ const Courses = () => {
               onClick={() => {
                 setShowTaskCard("");
                 setTheId("");
-              }}
-            >
+              }}>
               <X className="size-4" />
             </button>
 
@@ -263,16 +262,14 @@ const Courses = () => {
             <div className="flex flex-col gap-2 text-sm">
               <label
                 htmlFor="priority"
-                className="text-sm text-slate-500 capitalize font-medium"
-              >
+                className="text-sm text-slate-500 capitalize font-medium">
                 Choose a priority for your task
               </label>
               <select
                 name="priority"
                 id="priority"
                 className="border border-slate-300 rounded-lg p-2"
-                onChange={handleTaskForm}
-              >
+                onChange={handleTaskForm}>
                 <option value="high">high</option>
                 <option value="medium">medium</option>
                 <option value="low">low</option>
@@ -315,8 +312,7 @@ const Courses = () => {
               className="w-full p-2 text-sm border rounded-lg border-slate-200 text-slate-600"
               onChange={(e) => {
                 handleInputForm(e);
-              }}
-            >
+              }}>
               <option selected disabled>
                 Select a color to for course
               </option>
