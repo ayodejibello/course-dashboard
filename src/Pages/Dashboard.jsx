@@ -52,12 +52,12 @@ const Dashboard = () => {
     const saved = localStorage.getItem("savedTasks");
     return JSON.parse(saved);
   });
-  const overdue = tasks.filter((task) => {
+  const overdue = tasks?.filter((task) => {
     const itsdate = new Date(task.deadline);
     return itsdate < new Date();
   });
 
-  const pending = tasks.filter((task) => {
+  const pending = tasks?.filter((task) => {
     return task.status === "pending";
   });
   return (

@@ -36,7 +36,7 @@ const SideBar = ({ pages }) => {
             <School />
             Course Tracker
           </span>
-          <button onClick={toggleView}>
+          <div onClick={toggleView}>
             {fullView ? (
               <button className=" bg-blue-500 p-2 rounded-xl hover:opacity-30 cursor-pointer transition-colors duration-100 ease-in-out">
                 <ChevronLeft className="text-white rounded-full size-4" />
@@ -46,7 +46,7 @@ const SideBar = ({ pages }) => {
                 <ChevronRight className="text-white  rounded-full size-4" />
               </button>
             )}
-          </button>
+          </div>
         </div>
         {fullView &&
           pages.map((page) => {
